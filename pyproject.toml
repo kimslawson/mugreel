@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mugreel"
+description = "Demo GIFs and movies of PixelMug apps, from the apps themselves"
+readme = "README.md"
+requires-python = ">=3.9"
+dynamic = ["version"]
+dependencies = []
+
+[project.optional-dependencies]
+mp4 = ["imageio-ffmpeg"]
+
+[project.scripts]
+mugreel = "mugreel.__main__:main"
+
+[tool.setuptools]
+packages = ["mugreel", "mugreel.sim"]
+
+[tool.setuptools.package-data]
+mugreel = ["data/*.json"]
+"mugreel.sim" = ["*.json"]
+
+[tool.setuptools.dynamic]
+version = { attr = "mugreel.__version__" }
