@@ -299,7 +299,15 @@ class Reel:
         os.chdir(self._home[0])
         sys.stdout = self._home[1]
 
+    def _event(self, text):
+        """What the app reported with mpyvm_event (an answer to the Bot, say): kept in
+        self.events, and printed."""
+        self.events.append(text)
+        print(text)
+
     def _start(self):
+        if not hasattr(self, "events"):
+            self.events = []
         # A copy, like Studio's upload: what the app writes never lands in the project.
         self._dir = os.path.realpath(tempfile.mkdtemp(prefix="mugreel-"))
         weakref.finalize(self, shutil.rmtree, self._dir, True)
@@ -310,7 +318,8 @@ class Reel:
             "micropython": device.make_micropython(), "time": device.make_time(s),
             "requests": device.make_requests(s, self._web), "esp32": device.make_esp32(self._nvs),
             "g_sensor": device.make_g_sensor(s, self._sensor), "audio_service": device.make_audio_service(),
-            "mpy_message": device.make_mpy_message(s)}
+            "mpy_message": device.make_mpy_message(s),
+            "mpyvm_event": device.make_mpyvm_event(self._event)}
         self._world["urequests"] = self._world["requests"]
         self._world.update(self._extra)
         # Names the app owns: an app's font.py must win over any other font module.

@@ -7,11 +7,11 @@ import types
 
 from .sim import fakes
 from .sim.fakes import (AppStopped, install_global_shims, make_esp32, make_micropython, make_micropyxel,
-                        make_mpy_message, make_time)
+                        make_mpy_message, make_mpyvm_event, make_time)
 from .sound import add_sound_api
 
 __all__ = ["AppStopped", "Clock", "Sensor", "Session", "install_global_shims", "make_audio_service",
-           "make_esp32", "make_g_sensor", "make_micropython", "make_micropyxel", "make_mpy_message", "make_requests",
+           "make_esp32", "make_g_sensor", "make_micropython", "make_micropyxel", "make_mpy_message", "make_mpyvm_event", "make_requests",
            "make_time"]
 
 

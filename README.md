@@ -48,6 +48,7 @@ GIF above.
 | `mug.level()` | upright again |
 | `mug.shake(seconds)` | shake it |
 | `mug.message(text)` | a message from the app's Bot (`pushMessage`), for the app's `mpy_message.onMessage` callback |
+| `mug.events` | what the app has reported with `mpyvm_event.report()` (what the Bot and WebApp would get as `mpyVmEvent`s), oldest first |
 | `mug.caption("...")` | the text underneath, until the next one; long ones wrap |
 | `mug.skip(seconds)` | let the app run off camera, past a slow start for example |
 | `mug.save("demo.gif")` | write what's been filmed: `.gif`, or `.mp4` with sound |
