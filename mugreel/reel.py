@@ -22,7 +22,7 @@ from .font import CaptionFont
 from .picture import Picture
 
 STAND_INS = ("micropyxel", "mpy_button", "micropython", "time", "requests", "urequests", "esp32",
-             "g_sensor", "audio_service")
+             "g_sensor", "audio_service", "mpy_message")
 
 
 class AppError(Exception):
@@ -133,6 +133,11 @@ class Reel:
             self._session.button.press()
             self._run(self._count(0.08))
             self._session.button.release()
+
+    def message(self, text):
+        """A message from the app's Bot (rpc.pushMessage): the app gets it through
+        mpy_message.onMessage's callback."""
+        self._session.inbox.append(str(text))
 
     def hold(self, seconds):
         """Keep a finger on the touch area. From 1 s the firmware quits the app."""
@@ -304,7 +309,8 @@ class Reel:
             "micropyxel": device.make_micropyxel(s), "mpy_button": s.button.module(),
             "micropython": device.make_micropython(), "time": device.make_time(s),
             "requests": device.make_requests(s, self._web), "esp32": device.make_esp32(self._nvs),
-            "g_sensor": device.make_g_sensor(s, self._sensor), "audio_service": device.make_audio_service()}
+            "g_sensor": device.make_g_sensor(s, self._sensor), "audio_service": device.make_audio_service(),
+            "mpy_message": device.make_mpy_message(s)}
         self._world["urequests"] = self._world["requests"]
         self._world.update(self._extra)
         # Names the app owns: an app's font.py must win over any other font module.

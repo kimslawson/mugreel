@@ -47,6 +47,7 @@ GIF above.
 | `mug.tilt(left=, right=, away=, toward=)` | tip the rim that many degrees and keep it there; add `seconds=` to hold it that long and come back level |
 | `mug.level()` | upright again |
 | `mug.shake(seconds)` | shake it |
+| `mug.message(text)` | a message from the app's Bot (`pushMessage`), for the app's `mpy_message.onMessage` callback |
 | `mug.caption("...")` | the text underneath, until the next one; long ones wrap |
 | `mug.skip(seconds)` | let the app run off camera, past a slow start for example |
 | `mug.save("demo.gif")` | write what's been filmed: `.gif`, or `.mp4` with sound |
