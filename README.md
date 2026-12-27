@@ -115,7 +115,7 @@ desktop Python rather than MicroPython. Also:
 - Apps that use `asyncio` or start threads aren't supported.
 - The gyro reads zero and there are no motion events; tilt and acceleration work.
 - Of the sound effects only fades are played, and `playm` is ignored. The mug's
-  speaker drops the bass; the movie doesn't.
+  speaker is faint below 1 kHz; the movie isn't.
 - `audio_service` works as in mugsim: what an app plays through it (PCM) is in the
   movie, and its microphone hears a made-up sound.
 

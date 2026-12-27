@@ -4,8 +4,8 @@ then rendered the way Pyxel would play it (for MP4s; GIFs are silent).
 Covered: sounds(i).set(...), channels(i) gain and detune, play (one sound or a
 list, looping or not) and stop, and audio_service playback (PCM, mixed in). The
 "f" (fade) effect is rendered, slides and vibrato play as plain notes, and
-playm() is ignored. The mug's speaker drops
-everything below about 800 Hz; this is the clean sound."""
+playm() is ignored. This is the clean sound: the mug's speaker is faint below
+1 kHz (about -15 dB at 800 Hz, -28 dB at 500 Hz, measured 2026-12-26)."""
 import random
 import wave
 from array import array
