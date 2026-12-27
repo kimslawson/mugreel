@@ -45,6 +45,7 @@ GIF above.
 | `mug.tap()`, `mug.tap(2)`, `mug.tap(3)` | tap, double tap, triple tap |
 | `mug.hold(seconds)` | press and hold; from 1 s the firmware quits the app |
 | `mug.tilt(left=, right=, away=, toward=)` | tip the rim that many degrees and keep it there; add `seconds=` to hold it that long and come back level |
+| `mug.turn(degrees, seconds)` | turn the mug round on the table, smoothly (360 within 3 s is mugui's `"spin"`) |
 | `mug.level()` | upright again |
 | `mug.shake(seconds)` | shake it |
 | `mug.message(text)` | a message from the app's Bot (`pushMessage`), for the app's `mpy_message.onMessage` callback |

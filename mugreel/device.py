@@ -66,11 +66,11 @@ class Session(fakes.Session):
 
 class Sensor:
     """How the mug is held, in degrees: pitch + = rim tipped to the left, roll + =
-    rim tipped away from you, as measured on a real mug. jolt is extra
-    acceleration in g (a shake)."""
+    rim tipped away from you, as measured on a real mug; yaw is its turn on the
+    table (0-360). jolt is extra acceleration in g (a shake)."""
 
     def __init__(self):
-        self.pitch = self.roll = 0.0
+        self.pitch = self.roll = self.yaw = 0.0
         self.jolt = (0.0, 0.0, 0.0)
 
     def accel(self):
@@ -86,7 +86,7 @@ def make_g_sensor(session, sensor):
 
     def get_euler():
         session.check()
-        return 0.0, float(sensor.pitch), float(sensor.roll)         # yaw, pitch, roll
+        return float(sensor.yaw) % 360.0, float(sensor.pitch), float(sensor.roll)   # yaw, pitch, roll
 
     def get_accel():
         session.check()

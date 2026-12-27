@@ -153,6 +153,14 @@ class Reel:
             self.wait(seconds)
             self.level()
 
+    def turn(self, degrees=360, seconds=2.0):
+        """Turn the mug on the table this many degrees (+ = the way its yaw reading
+        counts up), smoothly, over `seconds`. A full turn within 3 s is mugui's "spin"."""
+        n = max(1, self._count(seconds))
+        for _ in range(n):
+            self._sensor.yaw = (self._sensor.yaw + degrees / n) % 360.0
+            self._run(1)
+
     def level(self):
         """Hold the mug upright again."""
         self._aim = [0.0, 0.0]
