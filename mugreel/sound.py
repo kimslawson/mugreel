@@ -2,8 +2,9 @@
 then rendered the way Pyxel would play it (for MP4s; GIFs are silent).
 
 Covered: sounds(i).set(...), channels(i) gain and detune, play (one sound or a
-list, looping or not) and stop. The "f" (fade) effect is rendered, slides and
-vibrato play as plain notes, and playm() is ignored. The mug's speaker drops
+list, looping or not) and stop, and audio_service playback (PCM, mixed in). The
+"f" (fade) effect is rendered, slides and vibrato play as plain notes, and
+playm() is ignored. The mug's speaker drops
 everything below about 800 Hz; this is the clean sound."""
 import random
 import wave
@@ -131,9 +132,10 @@ def _render(buf, start, end, parts, gain, detune, loop, tone_gain):
             return
 
 
-def write_wav(events, spans, path):
+def write_wav(events, spans, path, pcm=()):
     """Render events to a WAV. spans: [(from ms, to ms)] of the recorded time, in
-    order: sounds started while nothing was being recorded are left out."""
+    order: sounds started while nothing was being recorded are left out. pcm:
+    [(ms, bytes)] of 48 kHz 16-bit audio_service playback, mixed in where recorded."""
     total = sum(b - a for a, b in spans) / 1000.0
     buf = array("f", bytes(4 * int(total * RATE)))
 
@@ -153,6 +155,15 @@ def write_wav(events, spans, path):
         # A channel plays one sound at a time: the next play or stop cuts this one.
         cut = next((place(e[0]) for e in events[i + 1:] if e[1] == ch), None)
         _render(buf, start, len(buf) if cut is None else cut, parts, gain, detune, loop, tone_gain)
+    for ms, data in pcm:                        # 48 kHz chunks, nearest sample to RATE
+        start = place(ms)
+        if start is None:
+            continue
+        samples = array("h", data)
+        if array("H", [1]).tobytes() != b"\x01\x00":
+            samples.byteswap()
+        for j in range(min(len(buf) - start, len(samples) * RATE // 48000)):
+            buf[start + j] += samples[j * 48000 // RATE] / 32768.0
     peak = max(max(buf, default=0), -min(buf, default=0))
     scale = 32767 * (min(1.0, 0.9 / peak) if peak else 0)
     with wave.open(path, "wb") as w:

@@ -94,7 +94,8 @@ while game.state == "play" and mug.seconds < 30:
 
 ## Movies
 
-`.mp4` files have the app's sounds (`micropyxel.play`) and smoother edges. They need
+`.mp4` files have the app's sounds (`micropyxel.play`, and PCM played through
+`audio_service`) and smoother edges. They need
 ffmpeg: `pip install ".[mp4]"` brings a copy, or install it the usual way for your
 system.
 
@@ -115,6 +116,8 @@ desktop Python rather than MicroPython. Also:
 - The gyro reads zero and there are no motion events; tilt and acceleration work.
 - Of the sound effects only fades are played, and `playm` is ignored. The mug's
   speaker drops the bass; the movie doesn't.
+- `audio_service` works as in mugsim: what an app plays through it (PCM) is in the
+  movie, and its microphone hears a made-up sound.
 
 ## Working on mugreel
 

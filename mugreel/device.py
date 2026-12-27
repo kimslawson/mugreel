@@ -40,6 +40,7 @@ class Session(fakes.Session):
         super().__init__(clock)
         self.on_time = on_time
         self.sounds = []                    # see sound.py
+        self.pcm = []                       # audio_service playback: [(ms, 48 kHz PCM bytes)]
 
     def check(self):
         if threading.current_thread() is self.thread:
@@ -96,16 +97,10 @@ def make_g_sensor(session, sensor):
     return m
 
 
-def make_audio_service():
-    """Accepts every call: the sounds themselves are recorded from micropyxel."""
-    class Audio:
-        def __getattr__(self, name):
-            if name.startswith("__"):
-                raise AttributeError(name)
-            return lambda *a, **k: None
-    m = types.ModuleType("audio_service")
-    m.audio = Audio()
-    return m
+def make_audio_service(session):
+    """mugsim's audio_service; what the app plays is kept for movies (session.pcm),
+    and recordings hear mugsim's made-up stand-in sound."""
+    return fakes.make_audio_service(session, out=lambda pcm, start: session.pcm.append((start, pcm)))
 
 
 def make_requests(session, web):

@@ -225,7 +225,8 @@ class Reel:
                 for pixels, count in runs:
                     out.add(pixels, count)
         else:
-            movie.write(path, pic.width, pic.height, self.fps, runs, self._session.sounds, self._spans)
+            movie.write(path, pic.width, pic.height, self.fps, runs, self._session.sounds, self._spans,
+                        self._session.pcm)
         print("wrote %s: %.1f s, %d x %d, %d KB (took %.0f s)" % (
             path, self.seconds, pic.width, pic.height, os.path.getsize(path) // 1024, time.time() - started))
 
@@ -317,7 +318,7 @@ class Reel:
             "micropyxel": device.make_micropyxel(s), "mpy_button": s.button.module(),
             "micropython": device.make_micropython(), "time": device.make_time(s),
             "requests": device.make_requests(s, self._web), "esp32": device.make_esp32(self._nvs),
-            "g_sensor": device.make_g_sensor(s, self._sensor), "audio_service": device.make_audio_service(),
+            "g_sensor": device.make_g_sensor(s, self._sensor), "audio_service": device.make_audio_service(s),
             "mpy_message": device.make_mpy_message(s),
             "mpyvm_event": device.make_mpyvm_event(self._event)}
         self._world["urequests"] = self._world["requests"]

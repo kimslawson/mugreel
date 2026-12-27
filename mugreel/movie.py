@@ -24,14 +24,14 @@ def find_ffmpeg():
     return path
 
 
-def write(path, width, height, fps, runs, events, spans):
-    """runs: [(pixels, count)], as for gif.Writer; events, spans: see sound.write_wav."""
+def write(path, width, height, fps, runs, events, spans, pcm=()):
+    """runs: [(pixels, count)], as for gif.Writer; events, spans, pcm: see sound.write_wav."""
     ffmpeg = find_ffmpeg()
     with tempfile.TemporaryDirectory() as tmp:
         audio = []
-        if any(e[2] for e in events):
+        if any(e[2] for e in events) or pcm:
             wav = os.path.join(tmp, "sound.wav")
-            sound.write_wav(events, spans, wav)
+            sound.write_wav(events, spans, wav, pcm)
             audio = ["-i", wav, "-c:a", "aac", "-b:a", "128k", "-shortest"]
         cmd = [ffmpeg, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                "-s", "%dx%d" % (width, height), "-r", str(fps), "-i", "-"] + audio + [
