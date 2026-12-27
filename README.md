@@ -37,6 +37,43 @@ mug.save("demo.gif")
 a `mugreel` command. [examples/hello/demo.py](examples/hello/demo.py) made the
 GIF above.
 
+## New to this? Step by step
+
+1. **Check that you have Python** 3.9 or newer: `python3 --version` in a terminal
+   (`py --version` on Windows). If it's missing, get it from
+   [python.org](https://www.python.org/downloads/).
+2. **Get mugreel**: `git clone https://github.com/kimslawson/mugreel`, or on GitHub
+   **Code → Download ZIP** and unzip it. `cd` into the folder.
+3. **Make the example GIF**: `python3 -m mugreel examples/hello -o hello.gif`. Open
+   `hello.gif` in a browser or image viewer.
+4. **Film your app's start**: `python3 -m mugreel path/to/my-app -o my-app.gif`, where
+   `my-app` is the folder with `mpy/` in it.
+5. **Show it being used**: copy [examples/hello/demo.py](examples/hello/demo.py), change
+   the path and the steps, and run it with `python3 demo.py`. Each line is something the
+   mug's user does or a caption to show.
+
+## FAQ
+
+**Do I need the mug?** No. mugreel plays your app on a simulated mug, the same one
+[mugsim](https://github.com/kimslawson/mugsim) uses. Nothing goes online either:
+`mug.web()` gives your app canned answers, so no real location or account shows up in a
+GIF.
+
+**GIF or movie?** GIFs need only Python, and play anywhere. Movies (`.mp4`) have sound
+and smoother edges, and need ffmpeg (`pip install ".[mp4]"`).
+
+**My GIF is huge.** Tilting redraws the whole mug, so tilt less, or use `led=10` or
+`fps=20`. See *Keeping GIFs small*.
+
+**Will the same script make the same GIF?** Yes. Only the script's calls move time, and
+`seed=` fixes the app's random numbers.
+
+**Can a script react to the app**, to play a game? Yes: `mug.find("name")` reads a
+variable inside the app and `mug.pixel(x, y)` reads an LED. See *Playing a game*.
+
+**Can I use it to test my app?** Yes. A script can check variables, LEDs and what the
+app reported, so it makes a good automatic test. mugui's own tests run this way.
+
 ## What the user does
 
 | Call | |
